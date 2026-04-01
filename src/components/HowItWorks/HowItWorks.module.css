@@ -1,0 +1,291 @@
+.section {
+  padding: 80px var(--container-px);
+  background: var(--color-bg);
+  position: relative;
+  overflow: hidden;
+}
+
+.sectionHeader {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.sectionTitle {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  color: var(--color-text);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin-bottom: var(--space-4);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-6);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: var(--radius-2xl);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.stepBadge {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  font-size: 0.8rem;
+  font-weight: 600;
+  display: inline-block;
+  margin-bottom: var(--space-4);
+}
+
+.visualArea {
+  height: 320px;
+  background: rgba(0, 0, 0, 0.4);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  overflow: hidden;
+}
+
+.textArea {
+  padding: var(--space-6);
+  flex: 1;
+}
+
+.cardTitle {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: var(--space-2);
+}
+
+.cardDesc {
+  color: var(--color-text-mut);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* Specific Mocks */
+/* Mock 1: Editor */
+.mockEditor {
+  display: flex;
+  width: 85%;
+  height: 70%;
+  background: #111;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+.editorSidebar {
+  width: 60px;
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: var(--space-4);
+  gap: var(--space-4);
+}
+.editorIcon {
+  width: 24px;
+  height: 24px;
+  color: var(--color-text-mut);
+  opacity: 0.5;
+}
+.editorMain {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+}
+.editorCard {
+  width: 100%;
+  max-width: 250px;
+  height: 140px;
+  background: linear-gradient(135deg, #2a2a2a, #1a1a1a);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+  position: relative;
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.editorStamps {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+.editorStamp {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.1);
+}
+.editorStampActive {
+  background: #22c55e;
+}
+
+/* Mock 2: Wallet */
+.mockWalletPhone {
+  width: 180px;
+  height: 340px;
+  background: #000;
+  border: 6px solid #222;
+  border-radius: 36px;
+  position: relative;
+  top: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 40px;
+  box-shadow: 0 -20px 40px rgba(0,0,0,0.5);
+}
+.walletPass {
+  width: 150px;
+  height: 190px;
+  background: #1a1a1a;
+  border-radius: 12px;
+  position: relative;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+  display: flex;
+  flex-direction: column;
+}
+.walletPassTop {
+  background: #333;
+  height: 80px;
+  border-radius: 12px 12px 0 0;
+  padding: 12px;
+}
+.walletPassCheck {
+  position: absolute;
+  top: 60px;
+  right: -15px;
+  width: 30px;
+  height: 30px;
+  background: #22c55e;
+  border-radius: 50%;
+  border: 3px solid #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+/* Mock 3: CRM */
+.mockCrm {
+  width: 90%;
+  height: 80%;
+  background: #111;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(255,255,255,0.1);
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.crmHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.crmAvatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #333;
+}
+.crmNameLine {
+  width: 120px;
+  height: 14px;
+  background: #444;
+  border-radius: 4px;
+  margin-bottom: 6px;
+}
+.crmSubLine {
+  width: 80px;
+  height: 10px;
+  background: #222;
+  border-radius: 4px;
+}
+.crmStats {
+  display: flex;
+  gap: var(--space-2);
+}
+.crmStatBox {
+  flex: 1;
+  background: #1a1a1a;
+  border-radius: var(--radius-md);
+  padding: var(--space-2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.crmStatVal {
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #fff;
+}
+.crmStatLabel {
+  font-size: 0.65rem;
+  color: #888;
+}
+
+/* Mock 4: Notifications */
+.mockPushes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 80%;
+}
+.pushBubble {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-lg);
+  padding: var(--space-3);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+.pushIcon {
+  width: 36px;
+  height: 36px;
+  background: #333;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  flex-shrink: 0;
+}
+.pushContent h4 {
+  font-size: 0.85rem;
+  color: #fff;
+  margin: 0 0 4px;
+}
+.pushContent p {
+  font-size: 0.75rem;
+  color: #aaa;
+  margin: 0;
+  line-height: 1.3;
+}

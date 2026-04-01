@@ -1,0 +1,349 @@
+/**
+ * Montam — Antigravity Design Tokens
+ * ====================================
+ * Two built-in themes:
+ *   [data-theme="obsidian"]   → Deep Obsidian (default, marketing/wallet)
+ *   [data-theme="dark-glass"] → Dark Glass (ScannerView, high-bright-light visibility)
+ *
+ * Usage in React:
+ *   import './tokens/design-tokens.css'
+ *   <div data-theme="dark-glass">...</div>
+ */
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Google Fonts import
+───────────────────────────────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   CSS Custom Properties — Deep Obsidian (Default)
+───────────────────────────────────────────────────────────────────────────── */
+:root,
+[data-theme="obsidian"] {
+
+  /* ── Typography ──────────────────────────────────────────────────────────── */
+  --font-sans:   'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-mono:   'IBM Plex Mono', 'Fira Code', monospace;
+
+  /* Fluid type scale — clamp(min, preferred, max) */
+  --text-xs:    clamp(0.65rem,  1vw,   0.75rem);
+  --text-sm:    clamp(0.8rem,   1.2vw, 0.875rem);
+  --text-base:  clamp(0.9rem,   1.5vw, 1rem);
+  --text-md:    clamp(1rem,     2vw,   1.125rem);
+  --text-lg:    clamp(1.1rem,   2.5vw, 1.25rem);
+  --text-xl:    clamp(1.25rem,  3vw,   1.5rem);
+  --text-2xl:   clamp(1.5rem,   4vw,   2rem);
+  --text-3xl:   clamp(2rem,     5vw,   3rem);
+  --text-4xl:   clamp(2.5rem,   6vw,   4rem);
+  --text-hero:  clamp(3rem,     8vw,   6rem);
+
+  /* Font weights */
+  --fw-light:    300;
+  --fw-regular:  400;
+  --fw-medium:   500;
+  --fw-semibold: 600;
+  --fw-bold:     700;
+  --fw-black:    900;
+
+  /* Line heights */
+  --lh-tight:  1.1;
+  --lh-snug:   1.3;
+  --lh-normal: 1.6;
+  --lh-relaxed:1.8;
+
+  /* ── Color Palette — Deep Obsidian ──────────────────────────────────────── */
+  --color-bg:           #050505;
+  --color-bg-raised:    #0d0d0d;
+  --color-bg-elevated:  #141414;
+  --color-bg-overlay:   #1a1a1a;
+
+  --color-surface:      rgba(255, 255, 255, 0.04);
+  --color-surface-hover:rgba(255, 255, 255, 0.07);
+
+  /* Text */
+  --color-text-primary:   #f0f0f0;
+  --color-text-secondary: rgba(240, 240, 240, 0.65);
+  --color-text-tertiary:  rgba(240, 240, 240, 0.35);
+  --color-text-disabled:  rgba(240, 240, 240, 0.2);
+
+  /* Borders */
+  --color-border:         rgba(255, 255, 255, 0.08);
+  --color-border-subtle:  rgba(255, 255, 255, 0.04);
+  --color-border-strong:  rgba(255, 255, 255, 0.15);
+  --color-border-focus:   rgba(255, 255, 255, 0.4);
+
+  /* ── Brand Accent ────────────────────────────────────────────────────────── */
+  --color-accent:          #7c6fff;
+  --color-accent-muted:    rgba(124, 111, 255, 0.15);
+  --color-accent-border:   rgba(124, 111, 255, 0.35);
+  --color-accent-glow:     rgba(124, 111, 255, 0.25);
+
+  /* ── Tier Colors (loyalty tiers) ─────────────────────────────────────────── */
+  /* Bronze */
+  --tier-bronze-primary:   #cd7f32;
+  --tier-bronze-muted:     rgba(205, 127, 50, 0.15);
+  --tier-bronze-glow:      rgba(205, 127, 50, 0.3);
+  --tier-bronze-gradient:  linear-gradient(135deg, #3d1c00 0%, #7a3800 40%, #cd7f32 100%);
+
+  /* Silver */
+  --tier-silver-primary:   #c0c0c0;
+  --tier-silver-muted:     rgba(192, 192, 192, 0.12);
+  --tier-silver-glow:      rgba(192, 192, 192, 0.25);
+  --tier-silver-gradient:  linear-gradient(135deg, #1a1f2e 0%, #3d4660 40%, #8a95b0 100%);
+
+  /* Gold */
+  --tier-gold-primary:     #ffd700;
+  --tier-gold-muted:       rgba(255, 215, 0, 0.12);
+  --tier-gold-glow:        rgba(255, 215, 0, 0.35);
+  --tier-gold-gradient:    linear-gradient(135deg, #2a1800 0%, #7a4800 40%, #ffd700 100%);
+
+  /* ── Semantic Colors ─────────────────────────────────────────────────────── */
+  --color-success:       #22c55e;
+  --color-success-muted: rgba(34, 197, 94, 0.12);
+  --color-warning:       #eab308;
+  --color-warning-muted: rgba(234, 179, 8, 0.12);
+  --color-error:         #ef4444;
+  --color-error-muted:   rgba(239, 68, 68, 0.12);
+  --color-info:          #3b82f6;
+  --color-info-muted:    rgba(59, 130, 246, 0.12);
+
+  /* ── Glassmorphism ───────────────────────────────────────────────────────── */
+  --glass-bg:             rgba(255, 255, 255, 0.04);
+  --glass-bg-hover:       rgba(255, 255, 255, 0.07);
+  --glass-border:         1px solid rgba(255, 255, 255, 0.1);
+  --glass-border-hover:   1px solid rgba(255, 255, 255, 0.18);
+  --glass-blur:           blur(20px);
+  --glass-blur-heavy:     blur(40px);
+  --glass-shadow:         0 8px 32px rgba(0, 0, 0, 0.6);
+  --glass-shadow-heavy:   0 24px 64px rgba(0, 0, 0, 0.8);
+
+  /* ── Spacing ─────────────────────────────────────────────────────────────── */
+  --space-1:   0.25rem;
+  --space-2:   0.5rem;
+  --space-3:   0.75rem;
+  --space-4:   1rem;
+  --space-5:   1.25rem;
+  --space-6:   1.5rem;
+  --space-8:   2rem;
+  --space-10:  2.5rem;
+  --space-12:  3rem;
+  --space-16:  4rem;
+  --space-20:  5rem;
+  --space-24:  6rem;
+
+  /* ── Border Radius ───────────────────────────────────────────────────────── */
+  --radius-sm:  6px;
+  --radius-md:  12px;
+  --radius-lg:  18px;
+  --radius-xl:  24px;
+  --radius-2xl: 32px;
+  --radius-full:9999px;
+
+  /* ── Shadows ─────────────────────────────────────────────────────────────── */
+  --shadow-sm:   0 2px 8px rgba(0, 0, 0, 0.4);
+  --shadow-md:   0 4px 16px rgba(0, 0, 0, 0.5);
+  --shadow-lg:   0 8px 32px rgba(0, 0, 0, 0.6);
+  --shadow-xl:   0 16px 48px rgba(0, 0, 0, 0.7);
+  --shadow-glow: 0 0 40px var(--color-accent-glow);
+
+  /* ── Animation Tokens ────────────────────────────────────────────────────── */
+  /* Durations */
+  --dur-fast:     150ms;
+  --dur-normal:   250ms;
+  --dur-slow:     400ms;
+  --dur-reveal:   800ms;
+  --dur-spring:  600ms;
+
+  /* Easings */
+  --ease-out-expo:    cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out:      cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring:      cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --ease-bounce:      cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-micro:       cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+  /* Spring physics (Framer Motion) */
+  --spring-stiffness: 300;
+  --spring-damping: 30;
+  --spring-mass: 1;
+
+  /* ── Z-Index Scale ───────────────────────────────────────────────────────── */
+  --z-base:    0;
+  --z-raised:  10;
+  --z-overlay: 100;
+  --z-modal:   200;
+  --z-toast:   300;
+  --z-scanner: 400;   /* ScannerView sits on top of everything */
+
+  /* ── Dot Grid Background Pattern ─────────────────────────────────────────── */
+  /* Applied to body or Hero container */
+  --dot-grid-color:   rgba(255, 255, 255, 0.035);
+  --dot-grid-size:    30px;
+  --dot-grid-radius:  1px;
+  --dot-grid-pattern:
+    radial-gradient(
+      circle at center,
+      var(--dot-grid-color) var(--dot-grid-radius),
+      transparent var(--dot-grid-radius)
+    );
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Dark Glass Theme — ScannerView
+   Optimized for bright shop environments:
+   - Higher contrast borders
+   - Slightly lighter surfaces for legibility under glare
+   - Reduced blur (performance on mid-range Android devices)
+   - Strong accent ring for the scanner viewport
+───────────────────────────────────────────────────────────────────────────── */
+[data-theme="dark-glass"] {
+
+  /* Slightly lighter backgrounds for bright light contrast */
+  --color-bg:           #0a0a0f;
+  --color-bg-raised:    #12121c;
+  --color-bg-elevated:  #1a1a28;
+  --color-surface:      rgba(255, 255, 255, 0.08);
+  --color-surface-hover:rgba(255, 255, 255, 0.13);
+
+  /* Text: brighter whites for outdoor legibility */
+  --color-text-primary:   #ffffff;
+  --color-text-secondary: rgba(255, 255, 255, 0.8);
+  --color-text-tertiary:  rgba(255, 255, 255, 0.5);
+
+  /* Borders: more visible in bright light */
+  --color-border:         rgba(255, 255, 255, 0.18);
+  --color-border-strong:  rgba(255, 255, 255, 0.35);
+  --color-border-focus:   rgba(255, 255, 255, 0.7);
+
+  /* Glass: reduced blur for performance on mid-range devices */
+  --glass-bg:             rgba(8, 8, 16, 0.85);
+  --glass-bg-hover:       rgba(16, 16, 32, 0.9);
+  --glass-border:         1px solid rgba(255, 255, 255, 0.2);
+  --glass-border-hover:   1px solid rgba(255, 255, 255, 0.35);
+  --glass-blur:           blur(12px);
+  --glass-blur-heavy:     blur(20px);
+
+  /* Scanner-specific accent — electric teal for viewfinder ring */
+  --color-accent:          #00e5ff;
+  --color-accent-muted:    rgba(0, 229, 255, 0.12);
+  --color-accent-border:   rgba(0, 229, 255, 0.5);
+  --color-accent-glow:     rgba(0, 229, 255, 0.4);
+
+  /* Scanner viewport ring */
+  --scanner-ring-color:    rgba(0, 229, 255, 0.9);
+  --scanner-ring-width:    3px;
+  --scanner-corner-size:   24px;
+  --scanner-laser-color:   rgba(0, 229, 255, 0.7);
+
+  /* Success state for valid scan */
+  --scanner-success-flash: rgba(34, 197, 94, 0.25);
+  --scanner-error-flash:   rgba(239, 68, 68, 0.25);
+
+  /* Confetti burst colors */
+  --confetti-color-1: #00e5ff;
+  --confetti-color-2: #7c6fff;
+  --confetti-color-3: #ffd700;
+  --confetti-color-4: #22c55e;
+  --confetti-color-5: #f472b6;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Global Base Styles
+───────────────────────────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--lh-normal);
+  color: var(--color-text-primary);
+  background-color: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Dot Grid Pattern ──────────────────────────────────────────────────────── */
+.dot-grid {
+  background-image: var(--dot-grid-pattern);
+  background-size: var(--dot-grid-size) var(--dot-grid-size);
+}
+
+/* ── Glass Card ──────────────────────────────────────────────────────────────── */
+.glass-card {
+  background:     var(--glass-bg);
+  border:         var(--glass-border);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-radius:  var(--radius-xl);
+  box-shadow:     var(--glass-shadow);
+  transition:
+    background var(--dur-normal) var(--ease-out-expo),
+    border-color var(--dur-normal) var(--ease-out-expo),
+    box-shadow var(--dur-normal) var(--ease-out-expo),
+    transform var(--dur-normal) var(--ease-spring);
+}
+
+.glass-card:hover {
+  background:   var(--glass-bg-hover);
+  border:       var(--glass-border-hover);
+  box-shadow:   var(--glass-shadow-heavy);
+  transform:    translateY(-2px);
+}
+
+/* ── Tier Card Variants ──────────────────────────────────────────────────────── */
+.card-bronze { background: var(--tier-bronze-gradient); box-shadow: 0 8px 32px var(--tier-bronze-glow); }
+.card-silver { background: var(--tier-silver-gradient); box-shadow: 0 8px 32px var(--tier-silver-glow); }
+.card-gold   { background: var(--tier-gold-gradient);   box-shadow: 0 8px 32px var(--tier-gold-glow);   }
+
+/* ── Accent Button ──────────────────────────────────────────────────────────── */
+.btn-accent {
+  display:         inline-flex;
+  align-items:     center;
+  gap:             var(--space-2);
+  padding:         var(--space-3) var(--space-6);
+  background:      var(--color-accent);
+  color:           #fff;
+  font-family:     var(--font-sans);
+  font-weight:     var(--fw-semibold);
+  font-size:       var(--text-sm);
+  border:          none;
+  border-radius:   var(--radius-full);
+  cursor:          pointer;
+  transition:
+    transform      var(--dur-fast)  var(--ease-spring),
+    box-shadow     var(--dur-fast)  var(--ease-out-expo),
+    background     var(--dur-normal) var(--ease-out-expo);
+}
+
+.btn-accent:hover {
+  transform:   translateY(-1px) scale(1.02);
+  box-shadow:  var(--shadow-glow);
+}
+
+.btn-accent:active {
+  transform:   scale(0.98);
+}
+
+/* ── Focus Ring ─────────────────────────────────────────────────────────────── */
+:focus-visible {
+  outline:        2px solid var(--color-border-focus);
+  outline-offset: 3px;
+  border-radius:  var(--radius-sm);
+}
+
+/* ── Scrollbar ──────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar        { width: 6px; height: 6px; }
+::-webkit-scrollbar-track  { background: var(--color-bg-raised); }
+::-webkit-scrollbar-thumb  { background: var(--color-border-strong); border-radius: var(--radius-full); }
+::-webkit-scrollbar-thumb:hover { background: var(--color-text-tertiary); }

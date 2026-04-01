@@ -1,0 +1,234 @@
+.section {
+  padding: 80px var(--container-px);
+  background: var(--color-bg);
+  position: relative;
+  overflow: hidden;
+}
+
+.sectionHeader {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.sectionTag {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-full);
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: var(--space-4);
+  color: var(--color-text-mut);
+}
+
+.sectionTitle {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  color: var(--color-text);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--space-4);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: var(--radius-2xl);
+  padding: var(--space-6);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Span classes */
+.col6 { grid-column: span 6; }
+.col4 { grid-column: span 4; }
+.col12 { grid-column: span 12; }
+
+@media (max-width: 900px) {
+  .col6, .col4, .col12 {
+    grid-column: span 12;
+  }
+}
+
+.cardTitle {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: var(--space-2);
+  color: #fff;
+}
+
+.cardDesc {
+  color: var(--color-text-mut);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin-bottom: var(--space-6);
+}
+
+/* Push List Box */
+.pushList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: auto;
+}
+.pushItem {
+  background: #111;
+  border-radius: var(--radius-lg);
+  padding: var(--space-3);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+.pushIconWrap {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: #222;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #aaa;
+  flex-shrink: 0;
+}
+.pushItemText {
+  flex: 1;
+}
+.pushItemTitle {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 2px;
+}
+.pushItemDesc {
+  font-size: 0.8rem;
+  color: #666;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pushBadge {
+  background: #333;
+  color: #fff;
+  font-size: 0.7rem;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+/* Phone Image Box */
+.phoneMock {
+  margin: 0 auto;
+  width: 200px;
+  height: 250px;
+  background: #000;
+  border: 4px solid #333;
+  border-bottom: 0;
+  border-radius: 30px 30px 0 0;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  margin-top: auto;
+}
+.phonePass {
+  width: 170px;
+  height: 150px;
+  background: linear-gradient(135deg, #111, #222);
+  border-radius: 12px;
+  margin-top: 40px;
+  position: relative;
+}
+
+/* Card Mock */
+.cardMock {
+  background: #111;
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  margin-top: auto;
+}
+
+/* Google Mock */
+.googleMock {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-2);
+}
+.googleStars {
+  color: #fbbf24;
+  letter-spacing: 2px;
+}
+.googleScore {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #fff;
+}
+
+/* Multi-points Dash */
+.dashMock {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+  margin-top: auto;
+}
+.dashBox {
+  background: #111;
+  border: 1px solid rgba(255,255,255,0.05);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+}
+.dashBoxLabel {
+  font-size: 0.75rem;
+  color: #666;
+  margin-bottom: 4px;
+}
+.dashBoxVal {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+/* Bottom CTA Strip */
+.bottomStrip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-8);
+}
+@media (max-width: 768px) {
+  .bottomStrip {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+.stripText {
+  flex: 1;
+}
+.stripMocks {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 100%;
+}
+.stripMock {
+  background: #1a1a1a;
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}

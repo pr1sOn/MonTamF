@@ -1,0 +1,335 @@
+/* ============================================================================
+   ScannerView.module.css — Dark Glass Scanner UI
+   All values reference design-token CSS custom properties.
+   data-theme="dark-glass" is set on the root element.
+   ============================================================================ */
+
+/* ── Root ──────────────────────────────────────────────────────────────────── */
+.scannerRoot {
+  display:          flex;
+  flex-direction:   column;
+  align-items:      center;
+  gap:              var(--space-6);
+  min-height:       100dvh;
+  padding:          var(--space-6) var(--space-4);
+  background-color: var(--color-bg);
+  background-image: var(--dot-grid-pattern);
+  background-size:  var(--dot-grid-size) var(--dot-grid-size);
+  font-family:      var(--font-sans);
+  color:            var(--color-text-primary);
+  position:         relative;
+  overflow:         hidden;
+  transition:       background-color var(--dur-normal) var(--ease-out-expo);
+}
+
+/* Flash states */
+.flashSuccess {
+  animation: flashSuccessAnim 0.4s var(--ease-out-expo);
+}
+
+.flashError {
+  animation: flashErrorAnim 0.4s var(--ease-out-expo);
+}
+
+@keyframes flashSuccessAnim {
+  0%   { background-color: var(--scanner-success-flash, rgba(34,197,94,0.25)); }
+  100% { background-color: var(--color-bg); }
+}
+
+@keyframes flashErrorAnim {
+  0%   { background-color: var(--scanner-error-flash, rgba(239,68,68,0.25)); }
+  100% { background-color: var(--color-bg); }
+}
+
+/* ── Header ──────────────────────────────────────────────────────────────────── */
+.header {
+  display:         flex;
+  align-items:     center;
+  gap:             var(--space-4);
+  width:           100%;
+  max-width:       400px;
+}
+
+.logoMark {
+  width:            44px;
+  height:           44px;
+  border-radius:    var(--radius-md);
+  background:       var(--color-accent);
+  color:            #fff;
+  font-size:        var(--text-xl);
+  font-weight:      var(--fw-black);
+  display:          flex;
+  align-items:      center;
+  justify-content:  center;
+  flex-shrink:      0;
+  box-shadow:       0 0 20px var(--color-accent-glow);
+}
+
+.title {
+  font-size:   var(--text-lg);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-tight);
+}
+
+.subtitle {
+  font-size:  var(--text-sm);
+  color:      var(--color-text-secondary);
+  margin-top: var(--space-1);
+}
+
+/* Status indicator dot */
+.statusDot {
+  width:          10px;
+  height:         10px;
+  border-radius:  var(--radius-full);
+  flex-shrink:    0;
+  margin-left:    auto;
+  transition:     background-color var(--dur-normal) var(--ease-out-expo);
+}
+
+.statusDot_idle       { background-color: var(--color-text-disabled); }
+.statusDot_scanning   { background-color: var(--color-accent); animation: pulse 2s infinite; }
+.statusDot_processing { background-color: var(--color-warning); animation: pulse 0.8s infinite; }
+.statusDot_success    { background-color: var(--color-success); }
+.statusDot_error      { background-color: var(--color-error); }
+
+@keyframes pulse {
+  0%, 100% { opacity: 1;   transform: scale(1); }
+  50%       { opacity: 0.5; transform: scale(0.85); }
+}
+
+/* ── Viewport ─────────────────────────────────────────────────────────────────── */
+.viewportWrapper {
+  position:      relative;
+  width:         min(320px, 85vw);
+  height:        min(320px, 85vw);
+  border-radius: var(--radius-xl);
+  overflow:      hidden;
+  /* Accent glow border */
+  box-shadow:
+    0 0 0 var(--scanner-ring-width, 3px) var(--scanner-ring-color, var(--color-accent)),
+    0 0 40px var(--color-accent-glow),
+    var(--glass-shadow);
+}
+
+.viewport {
+  width:  100%;
+  height: 100%;
+}
+
+/* Remove html5-qrcode default styles */
+.viewport > * { border: none !important; }
+
+/* ── Corner Brackets ──────────────────────────────────────────────────────────── */
+.cornerTL,
+.cornerTR,
+.cornerBL,
+.cornerBR {
+  position:       absolute;
+  width:          var(--scanner-corner-size, 24px);
+  height:         var(--scanner-corner-size, 24px);
+  border-color:   var(--scanner-ring-color, var(--color-accent));
+  border-style:   solid;
+  z-index:        var(--z-raised);
+  pointer-events: none;
+}
+
+.cornerTL { top: 0; left: 0;  border-width: 3px 0 0 3px; border-radius: var(--radius-md) 0 0 0; }
+.cornerTR { top: 0; right: 0; border-width: 3px 3px 0 0; border-radius: 0 var(--radius-md) 0 0; }
+.cornerBL { bottom: 0; left: 0;  border-width: 0 0 3px 3px; border-radius: 0 0 0 var(--radius-md); }
+.cornerBR { bottom: 0; right: 0; border-width: 0 3px 3px 0; border-radius: 0 0 var(--radius-md) 0; }
+
+/* ── Laser Scan Line ──────────────────────────────────────────────────────────── */
+.scanLine {
+  position:   absolute;
+  top:        0;
+  left:       8%;
+  width:      84%;
+  height:     2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--scanner-laser-color, var(--color-accent)),
+    transparent
+  );
+  animation: scanLineAnim 2s var(--ease-in-out) infinite;
+  z-index:    var(--z-raised);
+  box-shadow: 0 0 8px var(--color-accent-glow);
+  pointer-events: none;
+}
+
+@keyframes scanLineAnim {
+  0%   { top: 5%; opacity: 0.8; }
+  50%  { top: 90%; opacity: 1; }
+  100% { top: 5%; opacity: 0.8; }
+}
+
+/* ── Processing Overlay ───────────────────────────────────────────────────────── */
+.processingOverlay {
+  position:        absolute;
+  inset:           0;
+  display:         flex;
+  flex-direction:  column;
+  align-items:     center;
+  justify-content: center;
+  gap:             var(--space-4);
+  background:      var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  color:           var(--color-text-primary);
+  font-size:       var(--text-sm);
+  z-index:         var(--z-overlay);
+}
+
+.spinner {
+  width:  36px;
+  height: 36px;
+  border: 3px solid var(--color-border);
+  border-top-color: var(--color-accent);
+  border-radius: var(--radius-full);
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Result Card ──────────────────────────────────────────────────────────────── */
+.resultCard {
+  display:         flex;
+  align-items:     center;
+  gap:             var(--space-4);
+  width:           100%;
+  max-width:       400px;
+  padding:         var(--space-5) var(--space-6);
+  border-radius:   var(--radius-xl);
+  backdrop-filter: var(--glass-blur);
+  animation:       resultSlideIn 0.4s var(--ease-spring);
+}
+
+@keyframes resultSlideIn {
+  from { opacity: 0; transform: translateY(16px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0)   scale(1); }
+}
+
+.resultSuccess {
+  background:   rgba(34, 197, 94, 0.08);
+  border:       1px solid rgba(34, 197, 94, 0.25);
+  box-shadow:   0 4px 24px rgba(34, 197, 94, 0.15);
+}
+
+.resultError {
+  background:   rgba(239, 68, 68, 0.08);
+  border:       1px solid rgba(239, 68, 68, 0.25);
+  box-shadow:   0 4px 24px rgba(239, 68, 68, 0.12);
+}
+
+.resultIcon {
+  font-size: 2.5rem;
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 8px rgba(0,0,0,0.4));
+}
+
+.resultContent {
+  display:        flex;
+  flex-direction: column;
+  gap:            var(--space-1);
+  min-width: 0;
+}
+
+.customerName {
+  font-size:   var(--text-md);
+  font-weight: var(--fw-bold);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tierBadge {
+  display:       inline-block;
+  font-size:     var(--text-xs);
+  font-weight:   var(--fw-semibold);
+  padding:       2px var(--space-3);
+  border-radius: var(--radius-full);
+  width:         fit-content;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.tierBadge[data-tier="bronze"] { background: var(--tier-bronze-muted); color: var(--tier-bronze-primary); border: 1px solid var(--tier-bronze-glow); }
+.tierBadge[data-tier="silver"] { background: var(--tier-silver-muted); color: var(--tier-silver-primary); border: 1px solid var(--tier-silver-glow); }
+.tierBadge[data-tier="gold"]   { background: var(--tier-gold-muted);   color: var(--tier-gold-primary);   border: 1px solid var(--tier-gold-glow);   }
+
+.pointsDisplay {
+  display:     flex;
+  align-items: baseline;
+  gap:         var(--space-2);
+}
+
+.pointsDelta {
+  font-size:   var(--text-2xl);
+  font-weight: var(--fw-black);
+  color:       var(--color-success);
+  line-height: 1;
+}
+
+.pointsTotal {
+  font-size:  var(--text-sm);
+  color:      var(--color-text-secondary);
+}
+
+.resultMessage {
+  font-size: var(--text-sm);
+  color:     var(--color-text-secondary);
+  margin-top: var(--space-1);
+}
+
+/* ── Controls ─────────────────────────────────────────────────────────────────── */
+.controls {
+  width:     100%;
+  max-width: 400px;
+}
+
+.btnStart {
+  width:           100%;
+  padding:         var(--space-4) var(--space-6);
+  background:      var(--color-accent);
+  color:           #fff;
+  font-family:     var(--font-sans);
+  font-size:       var(--text-base);
+  font-weight:     var(--fw-semibold);
+  border:          none;
+  border-radius:   var(--radius-xl);
+  cursor:          pointer;
+  transition:
+    transform  var(--dur-fast) var(--ease-spring),
+    box-shadow var(--dur-fast) var(--ease-out-expo);
+  box-shadow: 0 4px 20px var(--color-accent-glow);
+}
+
+.btnStart:hover {
+  transform:  translateY(-2px);
+  box-shadow: 0 8px 32px var(--color-accent-glow);
+}
+
+.btnStart:active {
+  transform: scale(0.97);
+}
+
+.btnStop {
+  width:         100%;
+  padding:       var(--space-3) var(--space-6);
+  background:    transparent;
+  color:         var(--color-text-secondary);
+  font-family:   var(--font-sans);
+  font-size:     var(--text-sm);
+  font-weight:   var(--fw-medium);
+  border:        var(--glass-border);
+  border-radius: var(--radius-xl);
+  cursor:        pointer;
+  transition:    border-color var(--dur-fast) var(--ease-out-expo);
+}
+
+.btnStop:hover {
+  border-color: var(--color-border-strong);
+  color:        var(--color-text-primary);
+}
